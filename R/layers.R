@@ -294,23 +294,10 @@ compute_atac_peak_network <- function(
   a <- Sys.time()
   # Check if method is implemented
   if (method == "cicero") {
-      if (!requireNamespace("cicero", quietly = TRUE)) {
-        stop("Please install cicero.\n",
-         "https://cole-trapnell-lab.github.io/cicero-release/docs_m3/")
-      } else {
-        # infer network with cicero
-        atac_peak_network <- run_cicero_wrapper(
-                                hummus,
-                                atac_assay,
-                                genome,
-                                window,
-                                number_cells_per_clusters,
-                                sample_num,
-                                seed,
-                                verbose,
-                                threshold,
-                                reduction_method)
-      }
+    atac_peak_network <- run_cicero_wrapper(
+      hummus, atac_assay, genome, window, number_cells_per_clusters,
+      sample_num, seed, verbose, threshold, reduction_method
+    )
   } else {
     stop(cat("Method not implemented yet, choose between Cicero and..",
     "that's it for now.\n but you can always compute the network",

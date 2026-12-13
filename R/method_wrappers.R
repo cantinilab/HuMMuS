@@ -46,6 +46,14 @@ run_cicero_wrapper <- function(
     reduction_method = "UMAP"
     ) {
 
+    required_packages <- c("cicero", "monocle3")
+    available <- vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+    if (!all(available)) {
+        stop("Cicero analysis requires the following R packages: ",
+             paste(required_packages[!available], collapse = ", "),
+             ". Follow the HuMMuS scATAC installation instructions.", call. = FALSE)
+    }
+
     # functions that need to be renamed
     int_elementMetadata <- SingleCellExperiment::int_elementMetadata
     counts <- SingleCellExperiment::counts

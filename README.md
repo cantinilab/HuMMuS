@@ -34,20 +34,15 @@ It is then possible to add any additional network to an already **existing modal
 * [**Infer a gene regulatory network and other outputs from unpaired/paired scRNA + scATAC data**](https://cantinilab.github.io/HuMMuS/articles/chen_vignette.html) shows the application of HuMMuS to the Chen dataset, used in the benchmark of [HuMMuS publication](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btae143/7625061).
 
 ## Installation
-HuMMuS is (for now!) only available in R and requires the hummuspy Python library. Be sure to install a virtual environment with `hummuspy` and make use of the `reticulate` R library to connect the two parts.
+HuMMuS requires R 4.5 or newer. Network exploration uses the `hummuspy` Python package through `reticulate`.
 
 ### HuMMuS Python dependency
-Python package **hummuspy** should preferably be installed using pip (from the terminal in a conda environment for example)
-```r
-conda create -n hummuspy_env python
-conda activate hummuspy_env
-pip install hummuspy
-```
+The NumPy 2 setup below uses Python 3.12 and `hummuspy` 0.2.0 or newer.
 
-Alternatively, you can also install it directly from R using the reticulate package:
-```r
-library(reticulate)
-py_install("hummuspy", envname = "r-reticulate", method="auto")
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install "hummuspy>=0.2.0"
 ```
 
 ### HuMMuS R package
@@ -56,17 +51,14 @@ Install the HuMMuS R package from `main`, which supports Seurat v5.
 devtools::install_github("cantinilab/HuMMuS", ref = "main")
 ```
 
-Before running HuMMuS, if you're using multiple conda environments, you must ensure that the `reticulate` package points to the virtual environment where hummuspy is installed. You can specify it at the beginning of your R script, e.g.:
+Before loading HuMMuS, point `reticulate` at the Python interpreter in the same environment. Run this from the directory where you created `.venv`.
 
 ```r
-library(reticulate)
-# Using a specific conda environment
-envname = "hummuspy_env" # or "r-reticulate" for, e.g.:
-use_condaenv(envname, required = TRUE)
+Sys.setenv(RETICULATE_PYTHON = normalizePath(".venv/bin/python", mustWork = TRUE))
+library(HuMMuS)
 ```
 
-For more details on how to set up the reticulate connection,
-see: https://rstudio.github.io/reticulate
+On Windows, use `.venv/Scripts/python.exe` as the interpreter path. [Reticulate configuration](https://pkgs.rstudio.com/reticulate/articles/versions.html)
 
 ### scATAC processing
 To compute the scATAC data with HuMMuS, we propose to use [Cicero](https://cole-trapnell-lab.github.io/cicero-release/docs_m3/). It requires the version running with [Monocle3](https://cole-trapnell-lab.github.io/monocle3/).

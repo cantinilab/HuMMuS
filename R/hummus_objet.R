@@ -1,4 +1,4 @@
-#' @importFrom methods setClass
+#' @importFrom methods is new setClass setMethod show slot
 #' @importClassesFrom Signac Motif
 #' @importClassesFrom SeuratObject Seurat
 #' @importClassesFrom TFBSTools PWMatrixList

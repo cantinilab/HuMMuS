@@ -45,14 +45,9 @@ knitr::opts_chunk$set(eval = TRUE)
 
 
 ## 0. Setting up the environment
-Before running this vignette, install HuMMuS and its Python dependency. [Installation instructions](https://github.com/cantinilab/HuMMuS#installation)
+Before running this vignette, install HuMMuS and set `RETICULATE_PYTHON` to the Python interpreter where you installed `hummuspy`. [Installation instructions](https://github.com/cantinilab/HuMMuS#installation)
 
 ```{r import_packages}
-# install python dependency
-envname = "r-reticulate"
-# reticulate::py_install("hummuspy", envname = envname, pip=TRUE)
-reticulate::use_condaenv(envname)
-
 hummuspy <- reticulate::import("hummuspy")
 library(HuMMuS)
 ```

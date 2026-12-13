@@ -80,7 +80,7 @@ fast_aggregate <- function(
     ...
 ) {
     if (!is(x, "Matrix")) {
-        x <- Matrix(as.matrix(x), sparse = TRUE)
+        x <- Matrix::Matrix(as.matrix(x), sparse = TRUE)
     }
     if (fun == "count") {
         x <- x != 0
