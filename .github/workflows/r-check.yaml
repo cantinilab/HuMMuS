@@ -36,6 +36,9 @@ jobs:
         with:
           dependencies: '"hard"'
           extra-packages: any::testthat, any::rcmdcheck, any::knitr
+          # Vignettes and manuals are not built, and resolving all Suggests
+          # fails on monocle3, which is only on GitHub.
+          install-pandoc: false
 
       - uses: actions/setup-python@v5
         if: runner.os == 'Linux'
