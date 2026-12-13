@@ -1,30 +1,3 @@
-two_cell_counts <- function(features, cells) {
-    Matrix::sparseMatrix(
-        i = c(1L, 2L, 2L), j = c(1L, 1L, 2L), x = c(1, 2, 3),
-        dims = c(2L, 2L), dimnames = list(features, cells)
-    )
-}
-
-make_test_rna <- function(cells) {
-    counts <- two_cell_counts(c("G1", "G2"), cells)
-    SeuratObject::CreateSeuratObject(
-        counts = SeuratObject::CreateAssay5Object(counts), assay = "RNA"
-    )
-}
-
-make_test_peaks <- function(cells) {
-    counts <- two_cell_counts(c("chr1:100-200", "chr1:300-400"), cells)
-    peaks <- Signac::CreateChromatinAssay(counts = counts, sep = c(":", "-"))
-    annotation <- methods::slot(peaks, "ranges")
-    S4Vectors::mcols(annotation) <- S4Vectors::DataFrame(
-        gene_name = c("G1", "G2"), gene_id = c("g1", "g2"),
-        gene_biotype = "protein_coding", type = "exon", tx_id = c("tx1", "tx2")
-    )
-    # Populate the fixture directly because Signac 1.17's annotation setter fails on Bioconductor 3.22.
-    methods::slot(peaks, "annotation") <- annotation
-    peaks
-}
-
 test_that("paired Seurat v5 assays and peak annotation are preserved", {
     cells <- c("cell1", "cell2")
     seurat <- make_test_rna(cells)
@@ -81,4 +54,24 @@ test_that("the bundled human motifs and JASPAR2020 produce consistent mappings",
     expect_gt(nrow(mapping), 0L)
     expect_setequal(mapping$motif, names(motifs@motifs))
     expect_setequal(mapping$tf, motifs@tfs)
+    expect_false(exists("human_pwms_v2", envir = globalenv(), inherits = FALSE))
+})
+
+test_that("missing motif collections fall back to a download with a clear error", {
+    expect_error(
+        suppressMessages(HuMMuS:::bundled_pwms("not_a_motif_collection")),
+        "'not_a_motif_collection' could not be found in HuMMuS nor downloaded", fixed = TRUE
+    )
+})
+
+test_that("chromVARmotifs collections can be downloaded when not bundled", {
+    skip_on_cran()
+    skip_if_offline("github.com")
+    motifs <- suppressMessages(HuMMuS:::download_pwms("mouse_pwms_v2"))
+    expect_s4_class(motifs, "PWMatrixList")
+    expect_gt(length(motifs), 0L)
+})
+
+test_that("motifs are only available for human and mouse", {
+    expect_error(get_tf2motifs(species = "zebrafish"), "species must be either 'human' or 'mouse'", fixed = TRUE)
 })
