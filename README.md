@@ -51,12 +51,9 @@ py_install("hummuspy", envname = "r-reticulate", method="auto")
 ```
 
 ### HuMMuS R package
-The core R package can be installed directly from R:
+Install the HuMMuS R package from `main`, which supports Seurat v5.
 ```r
-devtools::install_github("cantinilab/HuMMuS", ref="dev_SeuratV5")
-
-# If you only work SeuratV4, you can also use the main branch that will soon be deprecated
-#devtools::install_github("cantinilab/HuMMuS")
+devtools::install_github("cantinilab/HuMMuS", ref = "main")
 ```
 
 Before running HuMMuS, if you're using multiple conda environments, you must ensure that the `reticulate` package points to the virtual environment where hummuspy is installed. You can specify it at the beginning of your R script, e.g.:

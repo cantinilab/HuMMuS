@@ -24,7 +24,6 @@ resource_files:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(eval = TRUE)
-devtools::install_github("cantinilab/HuMMuS", ref="dev_SeuratV5")
 ```
 # General description of the pipeline
 ![Overall pipeline](figures/schema_HuMMuS.png)
@@ -46,6 +45,8 @@ devtools::install_github("cantinilab/HuMMuS", ref="dev_SeuratV5")
 
 
 ## 0. Setting up the environment
+Before running this vignette, install HuMMuS and its Python dependency. [Installation instructions](https://github.com/cantinilab/HuMMuS#installation)
+
 ```{r import_packages}
 # install python dependency
 envname = "r-reticulate"
