@@ -15,5 +15,7 @@ and tf2motifs (TF to motifs names mapping) data.
 \item{\code{motifs}}{(TFBSTools::PWMatrixList) - PFM matrices.}
 
 \item{\code{tf2motifs}}{(data.frame) - TF to motif names mapping. Columns: motif, tf.}
+
+\item{\code{tfs}}{(character) - Names of the TFs in tf2motifs.}
 }}
 

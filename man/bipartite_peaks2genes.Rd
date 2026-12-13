@@ -57,9 +57,6 @@ to consider as potential promoter.}
 (if store_bipartite == \code{TRUE}). Default: NULL.}
 
 \item{bipartite_name}{(character) - Name of bipartite. Default: "atac_rna".}
-
-\item{verbose}{(integer) Display function messages.
-Set to 0 for no message displayed, >= 1 for more details. Default: 1.}
 }
 \value{
 hummus_object (hummus_object) - Hummus object w/ atac-rna bipartite

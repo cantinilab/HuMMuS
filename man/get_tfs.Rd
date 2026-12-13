@@ -13,16 +13,18 @@ get_tfs(
 )
 }
 \arguments{
+\item{hummus}{(Hummus_Object) - Hummus object with a motifs_db.}
+
+\item{assay}{(character) - Name of the assay of expressed genes. Only TFs
+among its features are returned. If NULL, all TFs with a motif are returned.
+Default: NULL.}
+
+\item{store_tfs}{(logical) - Write the TFs to \code{output_file}.
+Default: TRUE.}
+
 \item{output_file}{(character) - Path to output file.}
 
-\item{verbose}{(integer) - Verbosity level. Default: 1.}
-
-\item{species}{(character) - Species name. Default: "human".}
-
-\item{genes}{(vector(character)) - List of expressed genes.}
-
-\item{tf2motifs}{(data.frame) - TF to motifs names mapping.
-Columns: motif, tf.}
+\item{verbose}{(integer) - Verbosity level. Default: 0.}
 }
 \value{
 TFs (vector(character)) - List of TFs expressed with motifs.

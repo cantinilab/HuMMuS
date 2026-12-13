@@ -7,6 +7,8 @@
 aggregate_matrix(x, groups = NULL, fun = "mean")
 }
 \arguments{
+\item{x}{A matrix (dense or sparse) whose rows are aggregated.}
+
 \item{groups}{A character vector with the groups to aggregate over.}
 
 \item{fun}{The summary function to be applied to each group.}

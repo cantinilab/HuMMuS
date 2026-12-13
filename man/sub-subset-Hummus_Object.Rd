@@ -9,6 +9,15 @@
 \usage{
 \method{[[}{Hummus_Object}(x, i = missing_arg(), ..., drop = FALSE, na.rm = FALSE)
 }
+\arguments{
+\item{x}{A Hummus_Object.}
+
+\item{i}{Name of the assay to return.}
+
+\item{...}{Not used.}
+
+\item{drop, na.rm}{Kept from the SeuratObject method; not used for assays.}
+}
 \description{
 Access assays in Hummus_Object (based on Seurat)
 }

@@ -22,6 +22,23 @@ VariableFeatures(object, method = NULL, ...)
 VariableFeatures(object, ...) <- value
 }
 \arguments{
+\item{object}{A Hummus_Object.}
+
+\item{method}{Name of the variable-feature method, passed to
+\code{SeuratObject::VariableFeatures}.}
+
+\item{assay}{Name of the assay. Default: the default assay.}
+
+\item{nfeatures}{Number of variable features to return. Default: all.}
+
+\item{layer}{Layer to read the variable features from.}
+
+\item{simplify}{Return a single vector of features (\code{TRUE}).}
+
+\item{selection.method}{Deprecated, use \code{method}.}
+
+\item{...}{Passed to \code{SeuratObject::VariableFeatures}.}
+
 \item{value}{A character vector of variable features}
 }
 \value{

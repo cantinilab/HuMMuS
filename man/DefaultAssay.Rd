@@ -15,6 +15,8 @@ DefaultAssay(object, ...) <- value
 \arguments{
 \item{object}{An object}
 
+\item{...}{Not used.}
+
 \item{value}{Name of assay to set as default}
 }
 \value{

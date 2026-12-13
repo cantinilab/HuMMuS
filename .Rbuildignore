@@ -4,3 +4,5 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^data/real_example$
+^data/toy_example_multilayer$
