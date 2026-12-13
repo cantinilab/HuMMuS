@@ -23,6 +23,7 @@ Description: A general framework to infer regulatory mechanisms from multi-omics
 License: AGPL (>= 3)
 Encoding: UTF-8
 LazyData: true
+LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.5.0)

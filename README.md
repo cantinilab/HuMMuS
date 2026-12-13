@@ -76,7 +76,7 @@ Alternatively, we recently developed [`Circe`](https://github.com/cantinilab/Cir
 ## Data accessibility
 
 To reproduce HuMMuS results presented in the manuscript, preprocessed data [are accessible here](https://figshare.com/projects/Molecular_mechanisms_reconstruction_from_single-cell_multi-omics_data_with_HuMMuS/168899)
-<br> For quick tests, the Chen dataset preprocessed is accessible directly through the package as a Seurat object: `load(chen_dataset)`, along with a subset version `load(chen_dataset_subset)`.
+<br> For quick tests, the Chen dataset preprocessed is accessible directly through the package as a Seurat object: `data(chen_dataset)`, along with a subset version `data(chen_dataset_subset)`.
 
 ## Recommendations for users, issues and bugfixes
 - We recommend using common gene symbols for defining gene names (e.g. human: MYC, NFKB2, mouse: Myc, Nfkb2). This is especially useful when using some Hummus functions that query external tools, like [`compute_tf_network`](https://cantinilab.github.io/HuMMuS/reference/compute_tf_network.html), that can query [`Omnipath`](https://omnipathdb.org/).

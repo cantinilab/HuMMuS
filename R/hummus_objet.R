@@ -434,81 +434,30 @@ VariableFeatures <- function(object, method = NULL, ...) {
 
 setMethod("show", "Hummus_Object",
   function(object) {
-    #object <- SeuratObject::UpdateSlots(object = object)
-    assays <- SeuratObject::.FilterObjects(object = object,
-                                          classes.keep = "Assay")
-    nfeatures <- sum(vapply(
-      X = assays,
-      FUN = function(x) {
-        return(nrow(x = object[[x]]))
-      },
-      FUN.VALUE = integer(length = 1L)
-    ))
-    num.assays <- length(x = assays)
+    assays <- names(object@assays)
+    nfeatures <- sum(vapply(object@assays, function(assay) as.numeric(nrow(assay)), numeric(1)))
+    ncells <- length(unique(unlist(lapply(object@assays, colnames))))
+    default <- DefaultAssay(object)
+    nvariable <- tryCatch(
+      length(SeuratObject::VariableFeatures(object@assays[[default]])),
+      error = function(e) 0L
+    )
 
     cat("Hummus object containing a multilayer object :\n")
     show(object@multilayer)
-    cat('\n\nAnd a Seurat object :\n\n')
-    cat(
-      nfeatures,
-      "features across",
-      ncol(x = object),
-      "samples within",
-      num.assays,
-      ifelse(test = num.assays == 1, yes = "assay", no = "assays"),
-      "\n"
-    )
-    cat(
-      "Active assay:",
-      SeuratObject::DefaultAssay(object = object),
-      paste0('(', nrow(x = object), " features, ",
-      length(x = SeuratObject::VariableFeatures(object = object))," variable features)")
-    )
-    other.assays <- assays[assays != SeuratObject::DefaultAssay(object = object)]
-    if (length(x = other.assays) > 0) {
-      cat(
-        '\n',
-        length(x = other.assays),
-        'other',
-        ifelse(test = length(x = other.assays) == 1, yes = 'assay', no = 'assays'),
-        'present:',
-        strwrap(x = paste(other.assays, collapse = ', '))
-      )
+    cat("\n\nAnd a Seurat object :\n\n")
+    cat(nfeatures, "features across", ncells, "samples within",
+        length(assays), ifelse(length(assays) == 1, "assay", "assays"), "\n")
+    cat("Active assay:", default,
+        paste0("(", nrow(object@assays[[default]]), " features, ",
+               nvariable, " variable features)"))
+    other.assays <- setdiff(assays, default)
+    if (length(other.assays) > 0) {
+      cat("\n", length(other.assays), "other",
+          ifelse(length(other.assays) == 1, "assay", "assays"), "present:",
+          strwrap(paste(other.assays, collapse = ", ")))
     }
-    reductions <- SeuratObject::.FilterObjects(object = object, classes.keep = 'DimReduc')
-    if (length(x = reductions) > 0) {
-      cat(
-        '\n',
-        length(x = reductions),
-        'dimensional',
-        ifelse(test = length(x = reductions) == 1, yes = 'reduction', no = 'reductions'),
-        'calculated:',
-        strwrap(x = paste(reductions, collapse = ', '))
-      )
-    }
-    fovs <- SeuratObject::.FilterObjects(object = object, classes.keep = 'FOV')
-    if (length(x = fovs)) {
-      cat(
-        '\n',
-        length(x = fovs),
-        'spatial',
-        ifelse(test = length(x = fovs) == 1L, yes = 'field', no = 'fields'),
-        'of view present:',
-        strwrap(x = paste(fovs, sep = ', '))
-      )
-    }
-    images <- SeuratObject::.FilterObjects(object = object, classes.keep = 'SpatialImage')
-    images <- setdiff(x = images, y = fovs)
-    if (length(x = images)) {
-      cat(
-        '\n',
-        length(x = images),
-        ifelse(test = length(x = images) == 1L, yes = 'image', no = 'images'),
-        'present:',
-        strwrap(x = paste(images, collapse = ', '))
-      )
-    }
-    cat('\n')
+    cat("\n")
   }
 )
 
