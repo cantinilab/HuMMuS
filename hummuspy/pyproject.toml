@@ -11,7 +11,7 @@ authors = [
 	{ name = "Rémi Trimbour", email = "remi.trimbour@pasteur.fr" }
 ]
 readme = "README.md"
-license = "GPL-3.0-only"
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.11"
 keywords = ["hummus", "multilayer", "multi-omics", "regulatory network"]
 dependencies = [
