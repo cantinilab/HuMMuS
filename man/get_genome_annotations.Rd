@@ -9,7 +9,7 @@ get_genome_annotations(
 )
 }
 \arguments{
-\item{EnsDb_annotations}{(EndsDb object) - Ensembldb database (default: EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86}
+\item{ensdb_annotations}{(EnsDb object) - Ensembldb database (default: EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86}
 }
 \value{
 gene_range (GRanges object) - Genome annotations

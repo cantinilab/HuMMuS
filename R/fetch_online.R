@@ -1,6 +1,6 @@
 #'  Fetch online genome annotations from Ensembldb database
 #'
-#' @param EnsDb_annotations (EndsDb object) - Ensembldb database (default: EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86
+#' @param ensdb_annotations (EnsDb object) - Ensembldb database (default: EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86
 #'
 #' @return gene_range (GRanges object) - Genome annotations
 #' @export
@@ -46,9 +46,7 @@ get_tf2motifs <- function(species = "human") {
     # Load data from JASPAR2020
     # Load data from chromVARmotifs
     # Original data accessible at https://github.com/GreenleafLab/chromVARmotifs
-    data("human_pwms_v2")
-    # Load data from chromVARmotifs
-    motifs <- human_pwms_v2
+    motifs <- bundled_pwms("human_pwms_v2")
     # Motifs from chromVARmotifs
   } else if (species == "mouse") {
     # Parameters for JASPAR2020
@@ -57,11 +55,11 @@ get_tf2motifs <- function(species = "human") {
               all_versions = FALSE)
     JASPAR_PWM <- TFBSTools::toPWM(getMatrixSet(JASPAR2020::JASPAR2020, opts))
     # Load data from JASPAR2020
-    data("mouse_pwms_v2")
-    # Load data from chromVARmotifs
     # Original data accessible at https://github.com/GreenleafLab/chromVARmotifs
-    motifs <- mouse_pwms_v2
+    motifs <- bundled_pwms("mouse_pwms_v2")
     # Motifs from chromVARmotifs
+  } else {
+    stop("species must be either 'human' or 'mouse'.")
   }
 
   for (name in names(JASPAR_PWM)){
@@ -89,4 +87,45 @@ get_tf2motifs <- function(species = "human") {
              tf2motifs = tf2motifs,
              motifs = motifs,
              tfs = unique(tf2motifs$tf))) # Return motifs_db <- TF2motifs + motifs PWMs
+}
+
+# Load a bundled chromVARmotifs collection without touching the user's
+# environment. If it cannot be loaded from HuMMuS, download it from the
+# chromVARmotifs repository instead.
+bundled_pwms <- function(name) {
+  env <- new.env(parent = emptyenv())
+  motifs <- tryCatch({
+    suppressWarnings(utils::data(list = name, package = "HuMMuS", envir = env))
+    env[[name]]
+  }, error = function(e) NULL)
+  if (is.null(motifs)) {
+    motifs <- download_pwms(name)
+  }
+  motifs
+}
+
+download_pwms <- function(name) {
+  url <- paste0("https://github.com/GreenleafLab/chromVARmotifs/raw/refs/heads/master/data/",
+                name, ".rda")
+  message("Motifs '", name, "' not found in HuMMuS, downloading them from ", url)
+  path <- tempfile(fileext = ".rda")
+  on.exit(unlink(path), add = TRUE)
+  env <- new.env(parent = emptyenv())
+  loaded <- tryCatch({
+    utils::download.file(url, path, mode = "wb", quiet = TRUE)
+    load(path, envir = env)
+  }, error = function(e) character(0), warning = function(w) character(0))
+  if (!name %in% loaded) {
+    stop("Motifs '", name, "' could not be found in HuMMuS nor downloaded from ", url,
+         call. = FALSE)
+  }
+  env[[name]]
+}
+
+# biovizBase and motifmatchr are only Suggested by Signac, but HuMMuS needs
+# them at runtime (Signac::GetGRangesFromEnsDb and Signac::AddMotifs).
+# chromVAR is kept as a declared dependency. These references are never called;
+# they only tell R CMD check that the Imports are intended.
+declared_runtime_dependencies <- function() {
+  list(biovizBase::crunch, chromVAR::computeDeviations, motifmatchr::matchMotifs)
 }

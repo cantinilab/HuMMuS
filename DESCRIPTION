@@ -23,15 +23,17 @@ Description: A general framework to infer regulatory mechanisms from multi-omics
 License: AGPL (>= 3)
 Encoding: UTF-8
 LazyData: true
+LazyDataCompression: xz
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
 Depends:
-    R (>= 4.0.0)
+    R (>= 4.5.0)
 biocViews:
 Imports:
+    dplyr,
+    lifecycle,
     magrittr,
+    methods,
     sparseMatrixStats,
-    TFMPvalue,
     TFBSTools,
     stringr,
     JASPAR2020,
@@ -40,23 +42,31 @@ Imports:
     Matrix,
     S4Vectors,
     utils,
+    tibble,
     tidyr,
     OmnipathR,
     GENIE3,
     reshape2,
+    rlang,
+    SeuratObject,
     Signac,
     biovizBase,
     SingleCellExperiment,
     motifmatchr,
     reticulate
-Remotes:
-    TFMPvalue=url::https://cran.r-project.org/src/contrib/Archive/TFMPvalue/TFMPvalue_0.0.9.tar.gz
 Suggests:
+    cicero,
     doParallel,
     doRNG,
     EnsDb.Hsapiens.v86,
     BSgenome.Hsapiens.UCSC.hg38,
+    hdf5r,
     knitr,
-    rmarkdown
+    monocle3,
+    rmarkdown,
+    Seurat,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 VignetteBuilder: knitr
 URL: https://cantinilab.github.io/HuMMuS/
+Config/roxygen2/version: 8.1.0

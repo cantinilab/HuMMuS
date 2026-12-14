@@ -76,7 +76,7 @@ compute_tf_network <- function(
           verbose = verbose)
       }
   }  else {
-    stop(cat("Method not implemented yet, choose between Omnipath and NULL..",
+    stop(paste("Method not implemented yet, choose between Omnipath and NULL..",
     "that's it for now.\n But you can always compute the network",
     "independently and add it to the hummus object manually !"))
   }
@@ -171,8 +171,10 @@ compute_gene_network <- function(
       cat("Computing gene network with ", method, " ...\n")
     }
     # Get tfs list
-    if (verbose > 0 && is.null(tfs)) {
-      cat("\tNo TFs list provided, fetching from hummus object...\n")
+    if (is.null(tfs)) {
+      if (verbose > 0) {
+        cat("\tNo TFs list provided, fetching from hummus object...\n")
+      }
       tfs <- get_tfs(hummus = hummus,
             assay = gene_assay,
             store_tfs = FALSE,
@@ -192,7 +194,7 @@ compute_gene_network <- function(
  
   # TODO : add other methods
   } else {
-    stop(cat("Method not implemented yet, choose between GENIE3 and..",
+    stop(paste("Method not implemented yet, choose between GENIE3 and..",
     "that's it for now.\n but you can always compute the network",
     "independently and add it to the hummus object."))
   }
@@ -294,25 +296,12 @@ compute_atac_peak_network <- function(
   a <- Sys.time()
   # Check if method is implemented
   if (method == "cicero") {
-      if (!requireNamespace("cicero", quietly = TRUE)) {
-        stop("Please install cicero.\n",
-         "https://cole-trapnell-lab.github.io/cicero-release/docs_m3/")
-      } else {
-        # infer network with cicero
-        atac_peak_network <- run_cicero_wrapper(
-                                hummus,
-                                atac_assay,
-                                genome,
-                                window,
-                                number_cells_per_clusters,
-                                sample_num,
-                                seed,
-                                verbose,
-                                threshold,
-                                reduction_method)
-      }
+    atac_peak_network <- run_cicero_wrapper(
+      hummus, atac_assay, genome, window, number_cells_per_clusters,
+      sample_num, seed, verbose, threshold, reduction_method
+    )
   } else {
-    stop(cat("Method not implemented yet, choose between Cicero and..",
+    stop(paste("Method not implemented yet, choose between Cicero and..",
     "that's it for now.\n but you can always compute the network",
     "independently and add it to the hummus object manually."))
   }

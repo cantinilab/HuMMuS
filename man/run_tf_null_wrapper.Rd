@@ -14,6 +14,17 @@ run_tf_null_wrapper(
 }
 \arguments{
 \item{hummus}{A hummus object}
+
+\item{organism}{Not used; kept for the same interface as the Omnipath wrapper.}
+
+\item{tfs}{(character) - TFs to connect to the fake node. If NA, the TFs are
+taken from the hummus object with \code{get_tfs}.}
+
+\item{gene_assay}{(character) - Assay used by \code{get_tfs} to keep only
+expressed TFs when \code{tfs} is NA.}
+
+\item{verbose}{(integer) - Display function messages. Set to 0 for no
+message displayed, >= 1 for more details.}
 }
 \description{
 This function is a wrapper for the tf_network function

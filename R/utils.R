@@ -2,12 +2,14 @@
 
 #' @title Extract TF names from scRNA data and tf2motifs
 #'
-#' @param species (character) - Species name. Default: "human".
-#' @param genes (vector(character)) - List of expressed genes.
+#' @param hummus (Hummus_Object) - Hummus object with a motifs_db.
+#' @param assay (character) - Name of the assay of expressed genes. Only TFs
+#' among its features are returned. If NULL, all TFs with a motif are returned.
+#' Default: NULL.
+#' @param store_tfs (logical) - Write the TFs to \code{output_file}.
+#' Default: TRUE.
 #' @param output_file (character) - Path to output file.
-#' @param tf2motifs (data.frame) - TF to motifs names mapping.
-#' Columns: motif, tf.
-#' @param verbose (integer) - Verbosity level. Default: 1.
+#' @param verbose (integer) - Verbosity level. Default: 0.
 #'
 #' @return TFs (vector(character)) - List of TFs expressed with motifs.
 #' @export
@@ -72,6 +74,7 @@ summary_fun <- list(
 #' since this is off CRAN and does not seem to be maintained anymore
 #' internally
 #'
+#' @noRd
 fast_aggregate <- function(
     x,
     groupings = NULL,
@@ -80,7 +83,7 @@ fast_aggregate <- function(
     ...
 ) {
     if (!is(x, "Matrix")) {
-        x <- Matrix(as.matrix(x), sparse = TRUE)
+        x <- Matrix::Matrix(as.matrix(x), sparse = TRUE)
     }
     if (fun == "count") {
         x <- x != 0
@@ -111,6 +114,7 @@ fast_aggregate <- function(
 #' since this is off CRAN and does not seem to be maintained anymore
 #'  internally
 #'
+#' @noRd
 dMcast <- function(
     data,
     formula,
@@ -192,6 +196,7 @@ dMcast <- function(
 #'
 #' @import sparseMatrixStats
 #'
+#' @param x A matrix (dense or sparse) whose rows are aggregated.
 #' @param groups A character vector with the groups to aggregate over.
 #' @param fun The summary function to be applied to each group.
 #'

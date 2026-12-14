@@ -1,4 +1,8 @@
+^\.git$
+^\.github$
 ^LICENSE\.md$
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^data/real_example$
+^data/toy_example_multilayer$

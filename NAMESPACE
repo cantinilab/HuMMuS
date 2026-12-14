@@ -41,4 +41,24 @@ import(sparseMatrixStats)
 importClassesFrom(SeuratObject,Seurat)
 importClassesFrom(Signac,Motif)
 importClassesFrom(TFBSTools,PWMatrixList)
-importFrom(methods,setClass)
+importFrom(methods,
+  is,
+  new,
+  setClass,
+  setMethod,
+  show,
+  slot
+)
+importFrom(rlang,
+  abort,
+  arg_match,
+  missing_arg
+)
+importFrom(stats,
+  as.formula,
+  contrasts,
+  na.omit,
+  na.pass,
+  terms
+)
+importFrom(utils,write.table)

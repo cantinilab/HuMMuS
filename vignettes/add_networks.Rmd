@@ -11,7 +11,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(eval = TRUE)
-#devtools::install_github("cantinilab/HuMMuS")
+#pak::pak("cantinilab/HuMMuS@main")
 ```
 
 ### General plan
@@ -19,10 +19,9 @@ knitr::opts_chunk$set(eval = TRUE)
 ##### 2. Add a new multiplex
 ##### 3. Add a new bipartite
 
+Set `RETICULATE_PYTHON` to the Python interpreter where you installed `hummuspy` before running this vignette. [Installation instructions](https://github.com/cantinilab/HuMMuS#installation)
+
 ```{r import_packages}
-# install python dependency
-# reticulate::py_install("hummuspy", envname = "r-reticulate", pip=TRUE)
-reticulate::use_condaenv("r-reticulate")
 hummuspy <- reticulate::import("hummuspy")
 library(HuMMuS)
 ```

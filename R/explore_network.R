@@ -547,6 +547,7 @@ define_output <- function(
 #' @param folder_multiplexes The folder where the multiplexes are stored
 #' @param folder_bipartites The folder where the bipartites are stored
 #' @param seed_path The path to the seed file
+#' @param suffix The suffix of the multiplex network files. Default: ".tsv"
 #' @param suffix_bipartites A suffix to add to the bipartites names (to indicate
 #' the exact file name)
 #' @param self_loops A boolean indicating if self loops should be considered.

@@ -1,4 +1,7 @@
-#' @importFrom methods setClass
+#' @importFrom methods is new setClass setMethod show slot
+#' @importFrom rlang abort arg_match missing_arg
+#' @importFrom stats as.formula contrasts na.omit na.pass terms
+#' @importFrom utils write.table
 #' @importClassesFrom Signac Motif
 #' @importClassesFrom SeuratObject Seurat
 #' @importClassesFrom TFBSTools PWMatrixList
@@ -12,6 +15,7 @@ NULL
 #'
 #' @slot motifs (TFBSTools::PWMatrixList) - PFM matrices.
 #' @slot tf2motifs (data.frame) - TF to motif names mapping. Columns: motif, tf.
+#' @slot tfs (character) - Names of the TFs in tf2motifs.
 #'
 #' @name  motifs_db-class
 #' @rdname motifs_db-class
@@ -151,7 +155,8 @@ setMethod("show", "multilayer",
 #'
 #' @slot multilayer (multilayer) - Multilayer object
 #' @slot motifs_db (motifs_db) - Motifs database
-#' @slot assay (list) - List of assays
+#' @slot assays (list) - List of Seurat assays
+#' @slot active.assay (character) - Name of the default assay
 #'
 #' @name Hummus_Object-class
 #' @rdname Hummus_Object-class
@@ -260,6 +265,7 @@ DefaultAssay.Hummus_Object <- function(object, ...) {
 #' Get and set the default assay
 #'
 #' @param object An object
+#' @param ... Not used.
 #'
 #' @return \code{DefaultAssay}: The name of the default assay
 #'
@@ -286,6 +292,15 @@ DefaultAssay <- function(object, ...) {
 
 #' @title Variable features of assays in Hummus_Object (based on Seurat)
 #' @name VariableFeatures
+#' @param object A Hummus_Object.
+#' @param method Name of the variable-feature method, passed to
+#' \code{SeuratObject::VariableFeatures}.
+#' @param assay Name of the assay. Default: the default assay.
+#' @param nfeatures Number of variable features to return. Default: all.
+#' @param layer Layer to read the variable features from.
+#' @param simplify Return a single vector of features (\code{TRUE}).
+#' @param selection.method Deprecated, use \code{method}.
+#' @param ... Passed to \code{SeuratObject::VariableFeatures}.
 #' @export
 #'
 VariableFeatures.Hummus_Object <- function(
@@ -300,7 +315,7 @@ VariableFeatures.Hummus_Object <- function(
 ) {
   SeuratObject::CheckDots(...)
   if (lifecycle::is_present(arg = selection.method)) {
-    SeuratObject.Deprecate(
+    SeuratObject::.Deprecate(
       when = '5.0.0',
       what = 'VariableFeatures(selection.method = )',
       with = 'VariableFeatures(method = )'
@@ -342,6 +357,10 @@ VariableFeatures <- function(object, method = NULL, ...) {
 #' @name [[<-,Hummus_Object
 #' @export
 #' @aliases [[<-.Hummus_Object \S4method{[[<-}{Hummus_Object,character,missing,Assay}
+#' @param x A Hummus_Object.
+#' @param i Name of the assay to return.
+#' @param ... Not used.
+#' @param drop,na.rm Kept from the SeuratObject method; not used for assays.
 #' 
 "[[.Hummus_Object" <- function(x, i = missing_arg(), ..., drop = FALSE, na.rm = FALSE) {
   md <- slot(object = x, name = 'assays')
@@ -382,8 +401,8 @@ VariableFeatures <- function(object, method = NULL, ...) {
         abort(
           message = paste(
             paste(sQuote(x = setdiff(x = i, y = meta.cols)), collapse = ', '),
-            "not found in this HuMMuS object\n",
-            e$body
+            "not found in this HuMMuS object. Available assays:",
+            paste(sQuote(x = meta.cols), collapse = ', ')
           ),
           call = rlang::caller_env(n = 4L)
         )
@@ -415,81 +434,30 @@ VariableFeatures <- function(object, method = NULL, ...) {
 
 setMethod("show", "Hummus_Object",
   function(object) {
-    #object <- SeuratObject::UpdateSlots(object = object)
-    assays <- SeuratObject::.FilterObjects(object = object,
-                                          classes.keep = "Assay")
-    nfeatures <- sum(vapply(
-      X = assays,
-      FUN = function(x) {
-        return(nrow(x = object[[x]]))
-      },
-      FUN.VALUE = integer(length = 1L)
-    ))
-    num.assays <- length(x = assays)
+    assays <- names(object@assays)
+    nfeatures <- sum(vapply(object@assays, function(assay) as.numeric(nrow(assay)), numeric(1)))
+    ncells <- length(unique(unlist(lapply(object@assays, colnames))))
+    default <- DefaultAssay(object)
+    nvariable <- tryCatch(
+      length(SeuratObject::VariableFeatures(object@assays[[default]])),
+      error = function(e) 0L
+    )
 
     cat("Hummus object containing a multilayer object :\n")
     show(object@multilayer)
-    cat('\n\nAnd a Seurat object :\n\n')
-    cat(
-      nfeatures,
-      "features across",
-      ncol(x = object),
-      "samples within",
-      num.assays,
-      ifelse(test = num.assays == 1, yes = "assay", no = "assays"),
-      "\n"
-    )
-    cat(
-      "Active assay:",
-      SeuratObject::DefaultAssay(object = object),
-      paste0('(', nrow(x = object), " features, ",
-      length(x = SeuratObject::VariableFeatures(object = object))," variable features)")
-    )
-    other.assays <- assays[assays != SeuratObject::DefaultAssay(object = object)]
-    if (length(x = other.assays) > 0) {
-      cat(
-        '\n',
-        length(x = other.assays),
-        'other',
-        ifelse(test = length(x = other.assays) == 1, yes = 'assay', no = 'assays'),
-        'present:',
-        strwrap(x = paste(other.assays, collapse = ', '))
-      )
+    cat("\n\nAnd a Seurat object :\n\n")
+    cat(nfeatures, "features across", ncells, "samples within",
+        length(assays), ifelse(length(assays) == 1, "assay", "assays"), "\n")
+    cat("Active assay:", default,
+        paste0("(", nrow(object@assays[[default]]), " features, ",
+               nvariable, " variable features)"))
+    other.assays <- setdiff(assays, default)
+    if (length(other.assays) > 0) {
+      cat("\n", length(other.assays), "other",
+          ifelse(length(other.assays) == 1, "assay", "assays"), "present:",
+          strwrap(paste(other.assays, collapse = ", ")))
     }
-    reductions <- SeuratObject::.FilterObjects(object = object, classes.keep = 'DimReduc')
-    if (length(x = reductions) > 0) {
-      cat(
-        '\n',
-        length(x = reductions),
-        'dimensional',
-        ifelse(test = length(x = reductions) == 1, yes = 'reduction', no = 'reductions'),
-        'calculated:',
-        strwrap(x = paste(reductions, collapse = ', '))
-      )
-    }
-    fovs <- SeuratObject::.FilterObjects(object = object, classes.keep = 'FOV')
-    if (length(x = fovs)) {
-      cat(
-        '\n',
-        length(x = fovs),
-        'spatial',
-        ifelse(test = length(x = fovs) == 1L, yes = 'field', no = 'fields'),
-        'of view present:',
-        strwrap(x = paste(fovs, sep = ', '))
-      )
-    }
-    images <- SeuratObject::.FilterObjects(object = object, classes.keep = 'SpatialImage')
-    images <- setdiff(x = images, y = fovs)
-    if (length(x = images)) {
-      cat(
-        '\n',
-        length(x = images),
-        ifelse(test = length(x = images) == 1L, yes = 'image', no = 'images'),
-        'present:',
-        strwrap(x = paste(images, collapse = ', '))
-      )
-    }
-    cat('\n')
+    cat("\n")
   }
 )
 
@@ -636,7 +604,7 @@ add_network <- function(
   features <- unique(c(unique(network[, 1]), unique(network[, 2])))
   if (length(intersect(features, multiplex@features)) == 0
       && length(multiplex@features) != 0) {
-    stop(cat("There is no features in common.",
+    stop(paste("There is no features in common.",
       "Check if there is a mistake in the features names",
       " or if you want to create a new multiplex instead."))
   }

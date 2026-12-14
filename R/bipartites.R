@@ -111,7 +111,7 @@ bipartite_tfs2peaks <- function(
   tf2motifs <- dplyr::"%>%"(tf2motifs, dplyr::mutate(val = 1))
   tf2motifs <- dplyr::"%>%"(tf2motifs, # Spread TFs
                   tidyr::pivot_wider(names_from = "tf",
-                                     values_from = val,
+                                     values_from = "val",
                                      values_fill = 0)
                             )
   # Set motif as rownames
@@ -197,8 +197,6 @@ bipartite_tfs2peaks <- function(
 #' (\code{TRUE}, default) or return without saving on disk (\code{FALSE}).
 #' @param output_file (character) - Name of the output_file
 #' (if store_bipartite == \code{TRUE}). Default: NULL.
-#' @param verbose (integer) Display function messages.
-#' Set to 0 for no message displayed, >= 1 for more details. Default: 1.
 #' @param bipartite_name (character) - Name of bipartite. Default: "atac_rna".
 #' 
 #' @return hummus_object (hummus_object) - Hummus object w/ atac-rna bipartite

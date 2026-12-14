@@ -46,6 +46,14 @@ run_cicero_wrapper <- function(
     reduction_method = "UMAP"
     ) {
 
+    required_packages <- c("cicero", "monocle3")
+    available <- vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+    if (!all(available)) {
+        stop("Cicero analysis requires the following R packages: ",
+             paste(required_packages[!available], collapse = ", "),
+             ". Follow the HuMMuS scATAC installation instructions.", call. = FALSE)
+    }
+
     # functions that need to be renamed
     int_elementMetadata <- SingleCellExperiment::int_elementMetadata
     counts <- SingleCellExperiment::counts
@@ -150,7 +158,17 @@ run_cicero_wrapper <- function(
 #' It returns a data frame with the TF network. The data frame is not weighted
 #' and does not contain scores for the edges.
 #' @param hummus A hummus object
-  # Get TF-TF interactions from Omnipath
+#' @param organism (integer) - OmniPath organism identifier (e.g. 9606 for human).
+#' @param tfs (character) - TFs to keep. If NA, the TFs are taken from the
+#' hummus object with \code{get_tfs}.
+#' @param gene_assay (character) - Assay used by \code{get_tfs} to keep only
+#' expressed TFs when \code{tfs} is NA.
+#' @param source_target ('AND'|'OR') - Keep interactions between two of the TFs
+#' (\code{'AND'}), or between one of the TFs and any other protein (\code{'OR'}).
+#' @param verbose (integer) - Display function messages. Set to 0 for no
+#' message displayed, >= 1 for more details.
+#'
+# Get TF-TF interactions from Omnipath
 run_omnipath_wrapper <- function(
   hummus = hummus,
   organism = organism,
@@ -168,7 +186,7 @@ run_omnipath_wrapper <- function(
     "\nWill now be filtered to only those corresponding to specified tfs")
   }
 
-  if (is.na(tfs)) {
+  if (length(tfs) == 1 && is.na(tfs)) {
     # Get tfs list
     tfs <- get_tfs(hummus = hummus,
               assay = gene_assay,
@@ -209,7 +227,7 @@ run_omnipath_wrapper <- function(
       organism = organism,
       tfs = tfs,
       gene_assay = gene_assay,
-      verbose = )
+      verbose = verbose)
 
   }
   return(tf_network)
@@ -219,8 +237,14 @@ run_omnipath_wrapper <- function(
 #' @description This function is a wrapper for the tf_network function
 #' 
 #' @param hummus A hummus object
-#' 
-#' 
+#' @param organism Not used; kept for the same interface as the Omnipath wrapper.
+#' @param tfs (character) - TFs to connect to the fake node. If NA, the TFs are
+#' taken from the hummus object with \code{get_tfs}.
+#' @param gene_assay (character) - Assay used by \code{get_tfs} to keep only
+#' expressed TFs when \code{tfs} is NA.
+#' @param verbose (integer) - Display function messages. Set to 0 for no
+#' message displayed, >= 1 for more details.
+#'
 run_tf_null_wrapper <- function(
   hummus = hummus,
   organism = organism,
@@ -232,7 +256,7 @@ run_tf_null_wrapper <- function(
     cat("Creating a fake TF network with all TFs connected to a fake node.\n")
   }
 
-  if (is.na(tfs)) {
+  if (length(tfs) == 1 && is.na(tfs)) {
     # Get tfs list
     tfs <- get_tfs(hummus = hummus,
               assay = gene_assay,

@@ -16,6 +16,8 @@ for the storage and analysis of a heterogeneous multilayer network
 
 \item{\code{motifs_db}}{(motifs_db) - Motifs database}
 
-\item{\code{assay}}{(list) - List of assays}
+\item{\code{assays}}{(list) - List of Seurat assays}
+
+\item{\code{active.assay}}{(character) - Name of the default assay}
 }}
 

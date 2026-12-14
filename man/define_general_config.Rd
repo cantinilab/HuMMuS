@@ -38,6 +38,8 @@ if all bipartites should be considered.}
 
 \item{seed_path}{The path to the seed file}
 
+\item{suffix}{The suffix of the multiplex network files. Default: ".tsv"}
+
 \item{self_loops}{A boolean indicating if self loops should be considered.}
 
 \item{restart_proba}{The restart probability for the random walk (default = 0.7)}

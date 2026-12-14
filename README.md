@@ -34,50 +34,40 @@ It is then possible to add any additional network to an already **existing modal
 * [**Infer a gene regulatory network and other outputs from unpaired/paired scRNA + scATAC data**](https://cantinilab.github.io/HuMMuS/articles/chen_vignette.html) shows the application of HuMMuS to the Chen dataset, used in the benchmark of [HuMMuS publication](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btae143/7625061).
 
 ## Installation
-HuMMuS is (for now!) only available in R and requires the hummuspy Python library. Be sure to install a virtual environment with `hummuspy` and make use of the `reticulate` R library to connect the two parts.
+HuMMuS requires R 4.5 or newer. Network exploration uses the `hummuspy` Python package through `reticulate`.
 
 ### HuMMuS Python dependency
-Python package **hummuspy** should preferably be installed using pip (from the terminal in a conda environment for example)
-```r
-conda create -n hummuspy_env python
-conda activate hummuspy_env
-pip install hummuspy
-```
+The NumPy 2 setup below uses Python 3.12 and `hummuspy` 0.2.0 or newer.
 
-Alternatively, you can also install it directly from R using the reticulate package:
-```r
-library(reticulate)
-py_install("hummuspy", envname = "r-reticulate", method="auto")
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install "hummuspy>=0.2.0"
 ```
 
 ### HuMMuS R package
-The core R package can be installed directly from R:
+Install the HuMMuS R package from `main`, which supports Seurat v5.
 ```r
-devtools::install_github("cantinilab/HuMMuS", ref="dev_SeuratV5")
-
-# If you only work SeuratV4, you can also use the main branch that will soon be deprecated
-#devtools::install_github("cantinilab/HuMMuS")
+install.packages("pak")
+pak::pak("cantinilab/HuMMuS@main")
 ```
 
-Before running HuMMuS, if you're using multiple conda environments, you must ensure that the `reticulate` package points to the virtual environment where hummuspy is installed. You can specify it at the beginning of your R script, e.g.:
+Before loading HuMMuS, point `reticulate` at the Python interpreter in the same environment. Run this from the directory where you created `.venv`.
 
 ```r
-library(reticulate)
-# Using a specific conda environment
-envname = "hummuspy_env" # or "r-reticulate" for, e.g.:
-use_condaenv(envname, required = TRUE)
+Sys.setenv(RETICULATE_PYTHON = normalizePath(".venv/bin/python", mustWork = TRUE))
+library(HuMMuS)
 ```
 
-For more details on how to set up the reticulate connection,
-see: https://rstudio.github.io/reticulate
+On Windows, use `.venv/Scripts/python.exe` as the interpreter path. [Reticulate configuration](https://pkgs.rstudio.com/reticulate/articles/versions.html)
 
 ### scATAC processing
 To compute the scATAC data with HuMMuS, we propose to use [Cicero](https://cole-trapnell-lab.github.io/cicero-release/docs_m3/). It requires the version running with [Monocle3](https://cole-trapnell-lab.github.io/monocle3/).
 You then need to install both [Monocle3](https://cole-trapnell-lab.github.io/monocle3/docs/installation/), and Cicero:
 
 ```r
-devtools::install_github("cole-trapnell-lab/monocle3")
-devtools::install_github("cole-trapnell-lab/cicero-release", ref = "monocle3")
+pak::pak("cole-trapnell-lab/monocle3")
+pak::pak("cole-trapnell-lab/cicero-release@monocle3")
 ```
 *If you encounter some troubles with Monocle3 installation, on Ubuntu you can try to run: `sudo apt-get install libgdal-dev libgeos-dev libproj-dev`. You can also go on [their GitHub page](https://github.com/cole-trapnell-lab/monocle3/issues) for more help. Having Monocle version 1 or 2 still loaded in your R session may cause conflicts. If you encounter some even after restarting your R session, try to `remove.packages("monocle")` before reinstalling both Monocle**3** and Cicero*
 
@@ -87,7 +77,7 @@ Alternatively, we recently developed [`Circe`](https://github.com/cantinilab/Cir
 ## Data accessibility
 
 To reproduce HuMMuS results presented in the manuscript, preprocessed data [are accessible here](https://figshare.com/projects/Molecular_mechanisms_reconstruction_from_single-cell_multi-omics_data_with_HuMMuS/168899)
-<br> For quick tests, the Chen dataset preprocessed is accessible directly through the package as a Seurat object: `load(chen_dataset)`, along with a subset version `load(chen_dataset_subset)`.
+<br> For quick tests, the Chen dataset preprocessed is accessible directly through the package as a Seurat object: `data(chen_dataset)`, along with a subset version `data(chen_dataset_subset)`.
 
 ## Recommendations for users, issues and bugfixes
 - We recommend using common gene symbols for defining gene names (e.g. human: MYC, NFKB2, mouse: Myc, Nfkb2). This is especially useful when using some Hummus functions that query external tools, like [`compute_tf_network`](https://cantinilab.github.io/HuMMuS/reference/compute_tf_network.html), that can query [`Omnipath`](https://omnipathdb.org/).

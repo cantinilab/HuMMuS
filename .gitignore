@@ -52,6 +52,8 @@ omnipath-log/
 b/
 a/
 test*
+!/tests/
+!/tests/**
 RW_grn.tsv
 config*
 .ipynb_checkpoints
