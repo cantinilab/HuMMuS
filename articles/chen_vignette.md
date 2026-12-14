@@ -284,7 +284,7 @@ hummus <- compute_tf_network(hummus,
 
     ## Creating a fake TF network with all TFs connected to a fake node.
     ##   31 TFs expressed
-    ## TF network construction time: 0.003637552    Creating new multiplex :  TF
+    ## TF network construction time: 0.003963232    Creating new multiplex :  TF
 
 #### 2.4. Compute gene network from scRNA-seq w/ GENIE3
 
@@ -324,7 +324,7 @@ hummus <- compute_gene_network(
     ## Computing gene network with  GENIE3  ...
     ##  No TFs list provided, fetching from hummus object...
     ##   31 TFs expressed
-    ##  Gene network construction time: 4.33963 
+    ##  Gene network construction time: 4.58262 
     ##  Creating new multiplex :  RNA
 
 #### 2.5. Compute the peak network from scATAC-seq w/ Cicero
@@ -376,7 +376,7 @@ hummus <- compute_atac_peak_network(hummus,
     ## [1] "Done"
     ## 
     ##  5229 peak edges with a coaccess score > 0 were found.
-    ## Peak network construction time: 12.70264 Creating new multiplex :  peaks
+    ## Peak network construction time: 14.23712 Creating new multiplex :  peaks
 
 ### 3. Analyse of the multilayer and definition of GRN
 
@@ -484,7 +484,7 @@ ATF2_genes <- define_target_genes(
     ## Opening network from chen_multilayer/bipartite/tf_peak.tsv.
     ## Opening network from chen_multilayer/bipartite/atac_rna.tsv.
     ## Initializing Dask cluster with 1 workers...
-    ## http://10.1.0.84:8787/status
+    ## http://10.1.0.6:8787/status
     ## Building Dask DataFrame graph with delayed parallel tasks...
 
 ``` r
@@ -537,7 +537,7 @@ target_genes <- define_target_genes(
     ## Opening network from chen_multilayer/bipartite/tf_peak.tsv.
     ## Opening network from chen_multilayer/bipartite/atac_rna.tsv.
     ## Initializing Dask cluster with 1 workers...
-    ## http://10.1.0.84:8787/status
+    ## http://10.1.0.6:8787/status
     ## Building Dask DataFrame graph with delayed parallel tasks...
 
 ``` r
@@ -545,13 +545,13 @@ target_genes <- define_target_genes(
 head(target_genes)
 ```
 
-    ##   index layer path_layer        score    tf     gene
-    ## 1  1340   RNA      RNA_1 0.0002318541  CUX2   CHRNB1
-    ## 2  1175   RNA      RNA_1 0.0002299783  CUX2    CDC5L
-    ## 3   262   RNA      RNA_1 0.0002217501  CUX2    ALG11
-    ## 4  1182   RNA      RNA_1 0.0002211187  CUX2    CDCA5
-    ## 5   196   RNA      RNA_1 0.0002201921  CUX2    AGBL5
-    ## 6  1172   RNA      RNA_1 0.0001498125 BRCA1 CDC42SE1
+    ##   index layer path_layer        score   tf     gene
+    ## 1  1340   RNA      RNA_1 0.0002318541 CUX1   CHRNB1
+    ## 2  1175   RNA      RNA_1 0.0002299783 CUX1    CDC5L
+    ## 3   262   RNA      RNA_1 0.0002217501 CUX1    ALG11
+    ## 4  1182   RNA      RNA_1 0.0002211187 CUX1    CDCA5
+    ## 5   196   RNA      RNA_1 0.0002201921 CUX1    AGBL5
+    ## 6  1172   RNA      RNA_1 0.0001498125 BPTF CDC42SE1
 
 #### 3.3. Define GRN
 
@@ -618,7 +618,7 @@ enhancers <- define_enhancers(
     ## Opening network from chen_multilayer/bipartite/tf_peak.tsv.
     ## Opening network from chen_multilayer/bipartite/atac_rna.tsv.
     ## Initializing Dask cluster with 1 workers...
-    ## http://10.1.0.84:8787/status
+    ## http://10.1.0.6:8787/status
     ## Building Dask DataFrame graph with delayed parallel tasks...
 
 ``` r
@@ -679,7 +679,7 @@ binding_regions <- define_binding_regions(
     ## Opening network from chen_multilayer/bipartite/tf_peak.tsv.
     ## Opening network from chen_multilayer/bipartite/atac_rna.tsv.
     ## Initializing Dask cluster with 1 workers...
-    ## http://10.1.0.84:8787/status
+    ## http://10.1.0.6:8787/status
     ## Building Dask DataFrame graph with delayed parallel tasks...
 
 ``` r
