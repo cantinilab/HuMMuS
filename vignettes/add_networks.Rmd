@@ -11,7 +11,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(eval = TRUE)
-#devtools::install_github("cantinilab/HuMMuS")
+#pak::pak("cantinilab/HuMMuS@main")
 ```
 
 ### General plan

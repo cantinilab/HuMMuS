@@ -19,7 +19,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            r: '4.5'
+            r: 'release'
           - os: macos-latest
             r: 'release'
     env:

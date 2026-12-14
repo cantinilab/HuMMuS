@@ -48,7 +48,8 @@ python -m pip install "hummuspy>=0.2.0"
 ### HuMMuS R package
 Install the HuMMuS R package from `main`, which supports Seurat v5.
 ```r
-devtools::install_github("cantinilab/HuMMuS", ref = "main")
+install.packages("pak")
+pak::pak("cantinilab/HuMMuS@main")
 ```
 
 Before loading HuMMuS, point `reticulate` at the Python interpreter in the same environment. Run this from the directory where you created `.venv`.
@@ -65,8 +66,8 @@ To compute the scATAC data with HuMMuS, we propose to use [Cicero](https://cole-
 You then need to install both [Monocle3](https://cole-trapnell-lab.github.io/monocle3/docs/installation/), and Cicero:
 
 ```r
-devtools::install_github("cole-trapnell-lab/monocle3")
-devtools::install_github("cole-trapnell-lab/cicero-release", ref = "monocle3")
+pak::pak("cole-trapnell-lab/monocle3")
+pak::pak("cole-trapnell-lab/cicero-release@monocle3")
 ```
 *If you encounter some troubles with Monocle3 installation, on Ubuntu you can try to run: `sudo apt-get install libgdal-dev libgeos-dev libproj-dev`. You can also go on [their GitHub page](https://github.com/cole-trapnell-lab/monocle3/issues) for more help. Having Monocle version 1 or 2 still loaded in your R session may cause conflicts. If you encounter some even after restarting your R session, try to `remove.packages("monocle")` before reinstalling both Monocle**3** and Cicero*
 
