@@ -36,7 +36,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: '"hard"'
-          extra-packages: any::pkgdown, any::knitr, any::rmarkdown, local::., any::devtools, bioc::EnsDb.Hsapiens.v86, bioc::BSgenome.Hsapiens.UCSC.hg38
+          extra-packages: any::pkgdown, any::knitr, any::rmarkdown, local::., any::devtools, any::doParallel, any::doRNG, bioc::EnsDb.Hsapiens.v86, bioc::BSgenome.Hsapiens.UCSC.hg38
           needs: website
 
       - name: ubuntu setup for Monocle3
